@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Download, Terminal } from 'lucide-react';
+import { portfolioData } from '@/lib/portfolio-data';
 
 export const Hero = () => {
   const [typedText, setTypedText] = useState('');
-  const fullText = "Full Stack Developer & Software Architect";
+  const fullText = portfolioData.personalInfo.role;
   
   useEffect(() => {
     let i = 0;
@@ -16,7 +17,7 @@ export const Hero = () => {
       if (i > fullText.length) clearInterval(interval);
     }, 70);
     return () => clearInterval(interval);
-  }, []);
+  }, [fullText]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -69,8 +70,8 @@ export const Hero = () => {
             </div>
             <pre className="text-sm font-mono text-primary/80 overflow-x-hidden">
               <code>{`const developer = {
-  name: 'Alex Rivera',
-  role: 'Full Stack Engineer',
+  name: '${portfolioData.personalInfo.name}',
+  role: '${portfolioData.personalInfo.role}',
   skills: ['React', 'TypeScript', 'Node'],
   passion: 'Clean Code & Great UX',
   status: 'Available',

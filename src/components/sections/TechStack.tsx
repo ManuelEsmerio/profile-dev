@@ -5,20 +5,21 @@ import {
   Database, 
   Layers, 
   Cpu, 
-  Smartphone, 
   Globe,
   Zap,
-  ShieldCheck
+  ShieldCheck,
+  LucideIcon
 } from 'lucide-react';
+import { portfolioData } from '@/lib/portfolio-data';
 
-const technologies = [
-  { name: 'JavaScript', icon: Code2, category: 'Language', level: '95%' },
-  { name: 'TypeScript', icon: ShieldCheck, category: 'Language', level: '90%' },
-  { name: 'React / Next.js', icon: Globe, category: 'Frontend', level: '95%' },
-  { name: 'Node.js', icon: Cpu, category: 'Backend', level: '85%' },
-  { name: 'Prisma / MySQL', icon: Database, category: 'Database', level: '80%' },
-  { name: 'Tailwind CSS', icon: Layers, category: 'Styling', level: '95%' },
-];
+const IconMap: Record<string, LucideIcon> = {
+  Code2,
+  Database,
+  Layers,
+  Cpu,
+  Globe,
+  ShieldCheck
+};
 
 export const TechStack = () => {
   return (
@@ -32,29 +33,32 @@ export const TechStack = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          {technologies.map((tech, idx) => (
-            <Card key={idx} className="glass-card hover:border-primary/50 transition-all duration-300 group overflow-hidden">
-              <CardContent className="p-6 flex flex-col items-center justify-center space-y-4 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                  <tech.icon size={28} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-sm">{tech.name}</h3>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">{tech.category}</p>
-                </div>
-                <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
-                  <div className="bg-primary h-full transition-all duration-1000" style={{ width: tech.level }}></div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+          {portfolioData.skills.technologies.map((tech, idx) => {
+            const Icon = IconMap[tech.icon] || Code2;
+            return (
+              <Card key={idx} className="glass-card hover:border-primary/50 transition-all duration-300 group overflow-hidden">
+                <CardContent className="p-6 flex flex-col items-center justify-center space-y-4 text-center">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <Icon size={28} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm">{tech.name}</h3>
+                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">{tech.category}</p>
+                  </div>
+                  <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+                    <div className="bg-primary h-full transition-all duration-1000" style={{ width: tech.level }}></div>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
         <div className="mt-20 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h3 className="text-3xl font-bold font-headline">Tools & Environment</h3>
             <div className="flex flex-wrap gap-3">
-              {['VS Code', 'Git', 'Docker', 'AWS', 'Figma', 'Postman', 'Vercel', 'Firebase', 'Jest'].map(tool => (
+              {portfolioData.skills.tools.map(tool => (
                 <span key={tool} className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium hover:bg-primary/10 transition-colors">
                   {tool}
                 </span>

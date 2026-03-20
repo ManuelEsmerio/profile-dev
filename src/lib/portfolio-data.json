@@ -1,0 +1,83 @@
+{
+  "personalInfo": {
+    "name": "Alex Rivera",
+    "firstName": "Alex",
+    "role": "Full Stack Developer & Software Architect",
+    "email": "hello@alexrivera.dev",
+    "location": "Madrid, Spain",
+    "github": "https://github.com",
+    "linkedin": "https://linkedin.com",
+    "twitter": "https://twitter.com",
+    "resumeUrl": "#",
+    "bio": "Bridging the gap between complex logic and stunning design.",
+    "description": "I am a results-driven Full Stack Developer with over 5 years of experience building scalable web applications. My journey started with a fascination for how code can solve human problems, and it has evolved into a career dedicated to shipping high-quality products.",
+    "specialization": "I specialize in the TypeScript ecosystem, crafting robust backends with Node.js and interactive frontends with React. I believe that performance and accessibility are not features, but fundamental requirements.",
+    "stats": [
+      { "label": "Projects Delivered", "value": "50+" },
+      { "label": "Tech Stacks Mastered", "value": "15+" }
+    ]
+  },
+  "experiences": [
+    {
+      "role": "Senior Full Stack Developer",
+      "company": "TechFlow Solutions",
+      "period": "2022 - Present",
+      "description": "Leading the development of a microservices-based SaaS platform. Optimizing frontend performance and architecting scalable backend systems.",
+      "type": "work"
+    },
+    {
+      "role": "Full Stack Engineer",
+      "company": "Innovate Digital",
+      "period": "2020 - 2022",
+      "description": "Built and maintained multiple client projects using React and Node.js. Implemented CI/CD pipelines and automated testing suites.",
+      "type": "work"
+    },
+    {
+      "role": "B.S. in Computer Science",
+      "company": "Metropolis University",
+      "period": "2016 - 2020",
+      "description": "Specialized in Software Engineering and Distributed Systems. Graduated with honors.",
+      "type": "edu"
+    }
+  ],
+  "skills": {
+    "technologies": [
+      { "name": "JavaScript", "icon": "Code2", "category": "Language", "level": "95%" },
+      { "name": "TypeScript", "icon": "ShieldCheck", "category": "Language", "level": "90%" },
+      { "name": "React / Next.js", "icon": "Globe", "category": "Frontend", "level": "95%" },
+      { "name": "Node.js", "icon": "Cpu", "category": "Backend", "level": "85%" },
+      { "name": "Prisma / MySQL", "icon": "Database", "category": "Database", "level": "80%" },
+      { "name": "Tailwind CSS", "icon": "Layers", "category": "Styling", "level": "95%" }
+    ],
+    "tools": ["VS Code", "Git", "Docker", "AWS", "Figma", "Postman", "Vercel", "Firebase", "Jest"]
+  },
+  "projects": [
+    {
+      "title": "Florarte E-commerce",
+      "description": "A high-end floral boutique e-commerce platform with real-time stock tracking and stripe integration.",
+      "imageId": "project-ecommerce",
+      "tech": ["Next.js", "Prisma", "Stripe", "Tailwind"],
+      "github": "https://github.com",
+      "live": "https://demo.com",
+      "category": "Full Stack"
+    },
+    {
+      "title": "AlgoMaster Clone",
+      "description": "An interactive coding practice platform with a custom sandbox for running JavaScript and TypeScript.",
+      "imageId": "project-algo",
+      "tech": ["React", "Node.js", "Redis", "Docker"],
+      "github": "https://github.com",
+      "live": "https://demo.com",
+      "category": "Backend"
+    },
+    {
+      "title": "FitTrack Pro",
+      "description": "Personalized fitness dashboard with health metrics tracking and nutritional goal setting.",
+      "imageId": "project-mobile",
+      "tech": ["React Native", "Firebase", "Chart.js"],
+      "github": "https://github.com",
+      "live": "https://demo.com",
+      "category": "Mobile"
+    }
+  ]
+}

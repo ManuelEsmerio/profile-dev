@@ -1,29 +1,6 @@
 import React from 'react';
 import { Briefcase, GraduationCap, Calendar } from 'lucide-react';
-
-const experiences = [
-  {
-    role: 'Senior Full Stack Developer',
-    company: 'TechFlow Solutions',
-    period: '2022 - Present',
-    description: 'Leading the development of a microservices-based SaaS platform. Optimizing frontend performance and architecting scalable backend systems.',
-    type: 'work'
-  },
-  {
-    role: 'Full Stack Engineer',
-    company: 'Innovate Digital',
-    period: '2020 - 2022',
-    description: 'Built and maintained multiple client projects using React and Node.js. Implemented CI/CD pipelines and automated testing suites.',
-    type: 'work'
-  },
-  {
-    role: 'B.S. in Computer Science',
-    company: 'Metropolis University',
-    period: '2016 - 2020',
-    description: 'Specialized in Software Engineering and Distributed Systems. Graduated with honors.',
-    type: 'edu'
-  }
-];
+import { portfolioData } from '@/lib/portfolio-data';
 
 export const Experience = () => {
   return (
@@ -35,7 +12,7 @@ export const Experience = () => {
         </div>
 
         <div className="space-y-12 relative before:absolute before:inset-0 before:left-8 before:w-0.5 before:bg-white/10">
-          {experiences.map((exp, idx) => (
+          {portfolioData.experiences.map((exp, idx) => (
             <div key={idx} className="relative pl-16 group">
               <div className={`absolute left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-300 border-4 border-background ${exp.type === 'work' ? 'bg-primary text-white' : 'bg-accent text-white'} group-hover:scale-125`}>
                 {exp.type === 'work' ? <Briefcase size={14} /> : <GraduationCap size={14} />}

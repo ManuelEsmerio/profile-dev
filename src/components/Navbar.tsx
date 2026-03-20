@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Menu, X, Github, Linkedin } from 'lucide-react';
+import { portfolioData } from '@/lib/portfolio-data';
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -17,6 +17,7 @@ const navItems = [
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { personalInfo } = portfolioData;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,7 +34,7 @@ export const Navbar = () => {
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <a href="#" className="font-headline text-2xl font-bold tracking-tighter flex items-center gap-2">
-          <span className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-lg">D</span>
+          <span className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-lg">{personalInfo.firstName[0]}</span>
           <span className="hidden sm:inline">DevShowcase</span>
         </a>
 
@@ -50,8 +51,8 @@ export const Navbar = () => {
           ))}
           <div className="h-6 w-px bg-white/10" />
           <div className="flex items-center gap-4">
-            <a href="https://github.com" target="_blank" className="text-muted-foreground hover:text-white"><Github size={18} /></a>
-            <a href="https://linkedin.com" target="_blank" className="text-muted-foreground hover:text-white"><Linkedin size={18} /></a>
+            <a href={personalInfo.github} target="_blank" className="text-muted-foreground hover:text-white"><Github size={18} /></a>
+            <a href={personalInfo.linkedin} target="_blank" className="text-muted-foreground hover:text-white"><Linkedin size={18} /></a>
           </div>
         </div>
 

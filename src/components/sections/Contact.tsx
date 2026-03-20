@@ -5,11 +5,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Github, Linkedin, Twitter, Mail, MessageSquare, Send } from 'lucide-react';
+import { portfolioData } from '@/lib/portfolio-data';
 
 export const Contact = () => {
+  const { personalInfo } = portfolioData;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic for form submission
   };
 
   return (
@@ -32,7 +34,7 @@ export const Contact = () => {
               </div>
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email me at</div>
-                <a href="mailto:hello@alexrivera.dev" className="text-lg font-medium hover:text-primary transition-colors">hello@alexrivera.dev</a>
+                <a href={`mailto:${personalInfo.email}`} className="text-lg font-medium hover:text-primary transition-colors">{personalInfo.email}</a>
               </div>
             </div>
 
@@ -43,9 +45,9 @@ export const Contact = () => {
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Social presence</div>
                 <div className="flex items-center gap-4 mt-1">
-                  <a href="#" className="hover:text-primary transition-colors"><Github size={20} /></a>
-                  <a href="#" className="hover:text-primary transition-colors"><Linkedin size={20} /></a>
-                  <a href="#" className="hover:text-primary transition-colors"><Twitter size={20} /></a>
+                  <a href={personalInfo.github} target="_blank" className="hover:text-primary transition-colors"><Github size={20} /></a>
+                  <a href={personalInfo.linkedin} target="_blank" className="hover:text-primary transition-colors"><Linkedin size={20} /></a>
+                  <a href={personalInfo.twitter} target="_blank" className="hover:text-primary transition-colors"><Twitter size={20} /></a>
                 </div>
               </div>
             </div>
