@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-ecommerce",
+      "description": "Florarte E-commerce Store",
+      "imageUrl": "https://picsum.photos/seed/florarte/800/600",
+      "imageHint": "ecommerce store"
+    },
+    {
+      "id": "project-algo",
+      "description": "Algorithm Practice Platform",
+      "imageUrl": "https://picsum.photos/seed/algorithms/800/600",
+      "imageHint": "coding platform"
+    },
+    {
+      "id": "project-mobile",
+      "description": "Fitness Tracking Mobile App",
+      "imageUrl": "https://picsum.photos/seed/fitness/800/600",
+      "imageHint": "mobile dashboard"
+    },
+    {
+      "id": "hero-bg",
+      "description": "Hero background abstract",
+      "imageUrl": "https://picsum.photos/seed/abstract/1920/1080",
+      "imageHint": "abstract tech"
+    }
+  ]
 }
